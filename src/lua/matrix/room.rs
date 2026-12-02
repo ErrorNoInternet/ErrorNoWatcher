@@ -73,7 +73,7 @@ impl UserData for Room {
                 .send(RoomMessageEventContent::text_plain(body))
                 .await
                 .map_err(Error::external)
-                .map(|response| response.event_id.to_string())
+                .map(|response| response.response.event_id.to_string())
         });
         m.add_async_method(
             "send_html",
@@ -82,7 +82,7 @@ impl UserData for Room {
                     .send(RoomMessageEventContent::text_html(body, html_body))
                     .await
                     .map_err(Error::external)
-                    .map(|response| response.event_id.to_string())
+                    .map(|response| response.response.event_id.to_string())
             },
         );
     }
