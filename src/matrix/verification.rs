@@ -5,9 +5,9 @@ use futures::StreamExt;
 use log::{error, info, warn};
 use matrix_sdk::{
     Client,
-    crypto::{Emoji, SasState, format_emojis},
     encryption::verification::{
-        SasVerification, Verification, VerificationRequest, VerificationRequestState,
+        Emoji, SasState, SasVerification, Verification, VerificationRequest,
+        VerificationRequestState, format_emojis,
     },
     ruma::{
         UserId,
@@ -53,8 +53,8 @@ async fn print_devices(user_id: &UserId, client: &Client) -> Result<()> {
 async fn sas_verification_handler(client: Client, sas: SasVerification) -> Result<()> {
     info!(
         "starting verification with {} {}",
-        &sas.other_device().user_id(),
-        &sas.other_device().device_id()
+        sas.other_device().user_id(),
+        sas.other_device().device_id()
     );
     print_devices(sas.other_device().user_id(), &client).await?;
     sas.accept().await?;
