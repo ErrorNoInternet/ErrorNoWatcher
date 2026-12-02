@@ -11,7 +11,7 @@ dependencies = [
  "macroific 3.1.0",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -85,6 +85,12 @@ checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
 dependencies = [
  "memchr",
 ]
+
+[[package]]
+name = "allocator-api2"
+version = "0.2.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "android_log-sys"
@@ -215,9 +221,9 @@ dependencies = [
 
 [[package]]
 name = "async-compat"
-version = "0.2.6"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c97d7ff3c25d6c10d64170c12acaf5d4245e76dece3779c1d92b153a64f11df"
+checksum = "3293517e7da05b02ea72ba703bf2acc2906a53b2addf2c08fb65de7a90530891"
 dependencies = [
  "futures-core",
  "futures-io",
@@ -291,7 +297,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -377,8 +383,8 @@ dependencies = [
 
 [[package]]
 name = "azalea"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-auth",
  "azalea-block",
@@ -386,6 +392,7 @@ dependencies = [
  "azalea-buf",
  "azalea-chat",
  "azalea-client",
+ "azalea-codec",
  "azalea-core",
  "azalea-entity",
  "azalea-inventory",
@@ -403,10 +410,9 @@ dependencies = [
  "nohash-hasher",
  "num-format",
  "num-traits",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "radix-heap",
  "rustc-hash 2.1.3",
- "serde",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
@@ -415,10 +421,11 @@ dependencies = [
 
 [[package]]
 name = "azalea-auth"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf",
+ "azalea-codec",
  "azalea-crypto",
  "base64 0.23.1",
  "chrono",
@@ -435,43 +442,45 @@ dependencies = [
 
 [[package]]
 name = "azalea-block"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-block-macros",
  "azalea-buf",
- "azalea-registry",
+ "azalea-registry-builtin",
 ]
 
 [[package]]
 name = "azalea-block-macros"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "azalea-brigadier"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf",
  "azalea-chat",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
 ]
 
 [[package]]
 name = "azalea-buf"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf-macros",
+ "azalea-codec",
  "byteorder",
  "indexmap",
  "serde_json",
+ "simd-json",
  "simdnbt",
  "thiserror 2.0.21",
  "tracing",
@@ -480,38 +489,39 @@ dependencies = [
 
 [[package]]
 name = "azalea-buf-macros"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "azalea-chat"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf",
+ "azalea-codec",
+ "azalea-core",
  "azalea-language",
- "azalea-registry",
  "serde",
  "serde_json",
  "simdnbt",
- "tracing",
 ]
 
 [[package]]
 name = "azalea-client"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "async-compat",
  "azalea-auth",
  "azalea-block",
  "azalea-buf",
  "azalea-chat",
+ "azalea-codec",
  "azalea-core",
  "azalea-crypto",
  "azalea-entity",
@@ -530,7 +540,7 @@ dependencies = [
  "derive_more 2.1.1",
  "indexmap",
  "minecraft_folder_path",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "regex",
  "reqwest",
  "simdnbt",
@@ -541,20 +551,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "azalea-codec"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
+dependencies = [
+ "azalea-codec-macros",
+ "indexmap",
+ "serde",
+ "serde_json",
+ "simd-json",
+ "simdnbt",
+ "thiserror 2.0.21",
+ "uuid",
+]
+
+[[package]]
+name = "azalea-codec-macros"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "azalea-core"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf",
- "azalea-chat",
- "azalea-registry",
+ "azalea-codec",
  "bevy_ecs",
- "crc32c",
  "derive_more 2.1.1",
  "indexmap",
  "nohash-hasher",
  "num-traits",
- "serde",
  "simdnbt",
  "thiserror 2.0.21",
  "tracing",
@@ -563,8 +595,8 @@ dependencies = [
 
 [[package]]
 name = "azalea-crypto"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "aes 0.9.4",
  "azalea-buf",
@@ -572,7 +604,6 @@ dependencies = [
  "md-5 0.11.0",
  "num-bigint 0.5.1",
  "rand 0.10.4",
- "rand_core 0.10.1",
  "rsa",
  "rsa_public_encrypt_pkcs1",
  "sha1 0.11.0",
@@ -582,8 +613,8 @@ dependencies = [
 
 [[package]]
 name = "azalea-entity"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-block",
  "azalea-buf",
@@ -597,7 +628,6 @@ dependencies = [
  "derive_more 2.1.1",
  "enum-as-inner",
  "nohash-hasher",
- "parking_lot 0.12.5",
  "thiserror 2.0.21",
  "tracing",
  "uuid",
@@ -605,36 +635,38 @@ dependencies = [
 
 [[package]]
 name = "azalea-inventory"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-auth",
  "azalea-buf",
  "azalea-chat",
+ "azalea-codec",
  "azalea-core",
  "azalea-inventory-macros",
  "azalea-registry",
+ "crc32c",
  "indexmap",
- "serde",
  "simdnbt",
+ "thiserror 2.0.21",
  "tracing",
  "uuid",
 ]
 
 [[package]]
 name = "azalea-inventory-macros"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "azalea-language"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "compact_str",
  "serde_json",
@@ -642,31 +674,43 @@ dependencies = [
 
 [[package]]
 name = "azalea-physics"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-block",
  "azalea-core",
  "azalea-entity",
  "azalea-inventory",
+ "azalea-physics-collision",
  "azalea-registry",
  "azalea-world",
  "bevy_app",
  "bevy_ecs",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "tracing",
 ]
 
 [[package]]
+name = "azalea-physics-collision"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
+dependencies = [
+ "azalea-block",
+ "azalea-core",
+ "azalea-registry",
+]
+
+[[package]]
 name = "azalea-protocol"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-auth",
  "azalea-block",
  "azalea-brigadier",
  "azalea-buf",
  "azalea-chat",
+ "azalea-codec",
  "azalea-core",
  "azalea-crypto",
  "azalea-entity",
@@ -681,8 +725,8 @@ dependencies = [
  "hickory-resolver",
  "indexmap",
  "reqwest",
- "serde",
  "serde_json",
+ "simd-json",
  "simdnbt",
  "socks5-impl",
  "thiserror 2.0.21",
@@ -694,49 +738,71 @@ dependencies = [
 
 [[package]]
 name = "azalea-protocol-macros"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "azalea-registry"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
+dependencies = [
+ "azalea-auth",
+ "azalea-block",
+ "azalea-buf",
+ "azalea-chat",
+ "azalea-codec",
+ "azalea-core",
+ "azalea-registry-builtin",
+ "azalea-registry-macros",
+ "crc32c",
+ "indexmap",
+ "simd-json",
+ "simdnbt",
+ "thiserror 2.0.21",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "azalea-registry-builtin"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-buf",
+ "azalea-codec",
+ "azalea-core",
  "azalea-registry-macros",
- "serde",
- "simdnbt",
 ]
 
 [[package]]
 name = "azalea-registry-macros"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "azalea-world"
-version = "0.16.0+mc26.2"
-source = "git+https://github.com/azalea-rs/azalea#0d38e0dcf47eb258c41b1b09ebc2bcde7253e185"
+version = "0.16.0+mc26.3"
+source = "git+https://github.com/azalea-rs/azalea#d3f0ed613c07c9dcf6046271a6b721553ac39034"
 dependencies = [
  "azalea-block",
  "azalea-buf",
  "azalea-core",
+ "azalea-physics-collision",
  "azalea-registry",
  "bevy_ecs",
  "derive_more 2.1.1",
  "nohash-hasher",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "rustc-hash 2.1.3",
- "serde",
  "tracing",
 ]
 
@@ -1132,7 +1198,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1306,7 +1372,7 @@ dependencies = [
  "heck",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1528,9 +1594,9 @@ dependencies = [
 
 [[package]]
 name = "crc32c"
-version = "0.6.8"
+version = "0.6.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a47af21622d091a8f0fb295b88bc886ac74efcc613efc19f5d0b21de5c89e47"
+checksum = "7f132a176423ee852e8f0a35d43088d1850966b50745be818a88b76f64b1c6cb"
 dependencies = [
  "rustc_version",
 ]
@@ -1585,12 +1651,13 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crypto-bigint"
-version = "0.7.10"
+version = "0.7.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c035cb64cba03dad2fb921f3e218785e8cf9a41790da5eb3a1400f62fa2be11"
+checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
 dependencies = [
  "cpubits",
  "ctutils",
+ "getrandom 0.4.3",
  "num-traits",
  "rand_core 0.10.1",
  "serdect",
@@ -1660,9 +1727,9 @@ dependencies = [
 
 [[package]]
 name = "ctutils"
-version = "0.4.7"
+version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2376ffd6f96d8a9db59875b4b6b0237d6900b5baf64279714e05493ce64828a"
+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
 ]
@@ -1753,7 +1820,7 @@ dependencies = [
  "macroific 3.1.0",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1892,7 +1959,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1987,7 +2054,7 @@ dependencies = [
 
 [[package]]
 name = "errornowatcher"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "azalea",
@@ -2009,7 +2076,7 @@ dependencies = [
  "mimalloc",
  "mlua",
  "ncr",
- "parking_lot 0.13.0",
+ "parking_lot 0.12.5",
  "serde",
  "serde_json",
  "tokio",
@@ -2083,7 +2150,7 @@ dependencies = [
  "macroific 3.1.0",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -2112,13 +2179,22 @@ checksum = "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
 
 [[package]]
 name = "flate2"
-version = "1.1.10"
+version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
+checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
 dependencies = [
  "crc32fast",
  "miniz_oxide",
  "zlib-rs",
+]
+
+[[package]]
+name = "float-cmp"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b09cf3155332e944990140d967ff5eceb70df778b34f77d8075db46e4704e6d8"
+dependencies = [
+ "num-traits",
 ]
 
 [[package]]
@@ -2228,7 +2304,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -2397,6 +2473,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "halfbrown"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c7ed2f2edad8a14c8186b847909a41fbb9c3eafa44f88bd891114ed5019da09"
+dependencies = [
+ "hashbrown 0.16.1",
+ "serde",
+]
+
+[[package]]
 name = "hash32"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2411,7 +2497,9 @@ version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
 dependencies = [
+ "allocator-api2",
  "equivalent",
+ "foldhash",
  "serde",
  "serde_core",
 ]
@@ -2903,7 +2991,7 @@ checksum = "bc680e03d1a08bdc1c01b60e0c39723430ced63d8cabd93cee0449b6ba916a25"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -3243,7 +3331,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "sealed 0.7.0",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -3267,7 +3355,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "sealed 0.7.0",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -3293,7 +3381,7 @@ dependencies = [
  "macroific_core 3.1.0",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -4192,9 +4280,9 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 
 [[package]]
 name = "pkcs1"
-version = "0.8.0-rc.5"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f485dbafe293ea6ccaa7d82bc591651a796eb8a9aec3df040b057b706073dbc3"
+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
 dependencies = [
  "der",
  "spki",
@@ -4654,14 +4742,16 @@ dependencies = [
 
 [[package]]
 name = "rsa"
-version = "0.10.0-rc.19"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33405e321e16ef941ca66e254f6904c3aafd3c7ff001fb88bf11c73eb75c2b85"
+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
 dependencies = [
  "const-oid",
  "crypto-bigint",
+ "crypto-common 0.2.2",
  "crypto-primes",
  "digest 0.11.3",
+ "hmac 0.13.0",
  "pkcs1",
  "pkcs8",
  "rand_core 0.10.1",
@@ -4831,7 +4921,7 @@ dependencies = [
  "quote",
  "ruma-identifiers-validation",
  "serde",
- "syn 3.0.9",
+ "syn 3.0.10",
  "toml",
 ]
 
@@ -5039,7 +5129,7 @@ checksum = "9b68e2ea526d9fb32f23ca8894fb5da9e743f34c2f41701f0501dc8a25c4b343"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -5119,7 +5209,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -5141,6 +5231,8 @@ version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 dependencies = [
+ "foldhash",
+ "indexmap",
  "itoa",
  "memchr",
  "serde",
@@ -5274,6 +5366,19 @@ name = "simd-adler32"
 version = "0.3.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
+
+[[package]]
+name = "simd-json"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e8f2e4d523646f7da6dde3983bd18ede0babc21c258ab708b3dd93ea0259719d"
+dependencies = [
+ "halfbrown",
+ "serde",
+ "serde_json",
+ "simdutf8",
+ "value-trait",
+]
 
 [[package]]
 name = "simd_cesu8"
@@ -5482,9 +5587,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.9"
+version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -5508,7 +5613,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -5596,7 +5701,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -5680,7 +5785,7 @@ checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -6099,6 +6204,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
+name = "value-trait"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "545a3d7089f11f1741d12963c057adf9443fc24325110a6a6daf582e825fd51b"
+dependencies = [
+ "float-cmp",
+ "halfbrown",
+ "itoa",
+ "ryu",
+]
+
+[[package]]
 name = "variadics_please"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6219,7 +6336,7 @@ dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
  "wasm-bindgen-shared",
 ]
 
@@ -6569,7 +6686,7 @@ checksum = "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
  "synstructure",
 ]
 
@@ -6610,7 +6727,7 @@ checksum = "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
  "synstructure",
 ]
 
@@ -6664,7 +6781,7 @@ checksum = "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]

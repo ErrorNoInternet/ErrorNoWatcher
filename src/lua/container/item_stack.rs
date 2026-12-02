@@ -1,10 +1,10 @@
-use azalea::inventory::{
-    self, ItemStackData,
+use azalea::registry::item::{
+    self as item, ItemStackData,
     components::{Consumable, CustomName, Damage, Food, MaxDamage},
 };
 use mlua::{UserData, UserDataFields, UserDataMethods};
 
-pub struct ItemStack(pub inventory::ItemStack);
+pub struct ItemStack(pub item::ItemStack);
 
 impl UserData for ItemStack {
     fn add_fields<F: UserDataFields<Self>>(f: &mut F) {

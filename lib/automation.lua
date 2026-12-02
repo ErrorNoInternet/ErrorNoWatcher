@@ -35,7 +35,7 @@ function auto_fish()
 	end, "auto-fish_watch-bobber")
 
 	add_listener("level_particles", function(particle)
-		if particle.kind == 30 and particle.count == 6 then
+		if particle.kind == "minecraft:fishing" and particle.count == 6 then
 			local current_bobber = client:find_entities(function(e)
 				return e.id == FishingBobber.id
 			end)[1]
