@@ -6,7 +6,7 @@ use std::{
 
 use anyhow::Result;
 use azalea::{
-    buf::AzBufVar,
+    buf::{AzBufVar, Ctx},
     prelude::Resource,
     protocol::packets::{PROTOCOL_VERSION, ProtocolPacket, VERSION_NAME},
 };
@@ -79,10 +79,10 @@ impl Recorder {
         Ok(())
     }
 
-    pub fn save_packet<T: ProtocolPacket>(&mut self, packet: &T) -> Result<()> {
+    pub fn save_packet<T: ProtocolPacket>(&mut self, packet: &T, ctx: Ctx<'_>) -> Result<()> {
         let mut raw_packet = Vec::with_capacity(64);
-        packet.id().azalea_write_var(&mut raw_packet)?;
-        packet.write(&mut raw_packet)?;
+        packet.id().azalea_write_var(ctx, &mut raw_packet)?;
+        packet.write(ctx, &mut raw_packet)?;
         self.save_raw_packet(&raw_packet)
     }
 }

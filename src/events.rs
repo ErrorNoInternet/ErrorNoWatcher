@@ -166,7 +166,7 @@ pub async fn handle_event(client: Client, event: Event, state: State) -> Result<
                     let table = state.lua.create_table()?;
                     table.set("position", Vec3::from(packet.pos))?;
                     table.set("count", packet.count)?;
-                    table.set("kind", particle::to_kind(&packet.particle) as u8)?;
+                    table.set("kind", particle::to_kind(&packet.particle).to_str())?;
                     Ok(table)
                 })
                 .await

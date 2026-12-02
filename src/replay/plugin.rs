@@ -3,6 +3,8 @@
 use std::sync::Arc;
 
 use azalea::{
+    buf::Ctx,
+    local_player::WorldHolder,
     packet::{
         config::ReceiveConfigPacketEvent, game::ReceiveGamePacketEvent,
         login::ReceiveLoginPacketEvent,
@@ -10,7 +12,10 @@ use azalea::{
     protocol::packets::login::ClientboundLoginPacket,
 };
 use bevy_app::{App, First, Plugin};
-use bevy_ecs::{message::MessageReader, system::ResMut};
+use bevy_ecs::{
+    message::MessageReader,
+    system::{Query, ResMut},
+};
 use log::error;
 use parking_lot::Mutex;
 
@@ -44,7 +49,7 @@ fn record_login_packets(
                 continue;
             }
 
-            if let Err(error) = recorder.save_packet(event.packet.as_ref()) {
+            if let Err(error) = recorder.save_packet(event.packet.as_ref(), Ctx::default()) {
                 error!("failed to record login packet: {error:?}");
             }
         }
@@ -57,7 +62,7 @@ fn record_configuration_packets(
 ) {
     if let Some(mut recorder) = recorder {
         for event in events.read() {
-            if let Err(error) = recorder.save_packet(event.packet.as_ref()) {
+            if let Err(error) = recorder.save_packet(event.packet.as_ref(), Ctx::default()) {
                 error!("failed to record configuration packet: {error:?}");
             }
         }
@@ -67,10 +72,16 @@ fn record_configuration_packets(
 fn record_game_packets(
     recorder: Option<ResMut<Recorder>>,
     mut events: MessageReader<ReceiveGamePacketEvent>,
+    worlds: Query<&WorldHolder>,
 ) {
     if let Some(mut recorder) = recorder {
         for event in events.read() {
-            if let Err(error) = recorder.save_packet(event.packet.as_ref()) {
+            let world = worlds.iter().next().map(|world| world.shared.read());
+            let ctx = world
+                .as_ref()
+                .map_or_else(Ctx::default, |world| Ctx::new(&world.registries));
+
+            if let Err(error) = recorder.save_packet(event.packet.as_ref(), ctx) {
                 error!("failed to record game packet: {error:?}");
             }
         }
