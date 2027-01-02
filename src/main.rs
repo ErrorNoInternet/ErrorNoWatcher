@@ -95,10 +95,13 @@ async fn main() -> Result<()> {
     let mut commands = CommandDispatcher::new();
     register(&mut commands);
 
+    let default_plugins = DefaultPlugins
+        .build()
+        .disable::<azalea::logging::LogPlugin>();
     let default_plugins = if cfg!(feature = "console-subscriber") {
-        DefaultPlugins.build().disable::<LogPlugin>()
+        default_plugins
     } else {
-        DefaultPlugins.set(LogPlugin {
+        default_plugins.add_before::<azalea::logging::LogPlugin>(LogPlugin {
             fmt_layer: |_| {
                 Some(Box::new(
                     layer()

@@ -14,7 +14,7 @@ impl From<PlayerInfo> for Player {
     fn from(p: PlayerInfo) -> Self {
         Self {
             display_name: p.display_name.map(|text| text.to_string()),
-            gamemode: p.gamemode.to_id(),
+            gamemode: p.gamemode as u8,
             latency: p.latency,
             name: p.profile.name,
             uuid: p.uuid.to_string(),

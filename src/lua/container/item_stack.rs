@@ -1,5 +1,5 @@
 use azalea::registry::item::{
-    self, ItemStackData,
+    self, ItemComponentsExt, ItemStackData,
     components::{Consumable, CustomName, Damage, Food, MaxDamage},
 };
 use mlua::{UserData, UserDataFields, UserDataMethods};

@@ -1,3 +1,5 @@
+use std::ops::Add;
+
 use azalea::{
     BlockPos,
     block::{BlockState, BlockStates},
@@ -26,12 +28,11 @@ pub fn blocks(
                 nearest_to.y as i32,
                 nearest_to.z as i32,
             ),
-            &BlockStates {
-                set: block_states
-                    .into_iter()
-                    .flat_map(BlockState::try_from)
-                    .collect(),
-            },
+            block_states
+                .into_iter()
+                .filter(|&id| BlockState::try_from(id).is_ok())
+                .map(|id| BlockStates::from(id..=id))
+                .fold(BlockStates::new([]), Add::add),
         )
         .map(Vec3::from)
         .collect())

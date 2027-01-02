@@ -1,7 +1,7 @@
 pub mod click;
 pub mod item_stack;
 
-use azalea::container::{ContainerHandle, ContainerHandleRef};
+use azalea::container::handle::{ContainerHandle, ContainerHandleRef};
 use click::operation_from_table;
 use item_stack::ItemStack;
 use mlua::{Error, Table, UserData, UserDataFields, UserDataMethods};
@@ -20,9 +20,10 @@ impl UserData for Container {
         });
 
         f.add_field_method_get("contents", |_, this| {
-            Ok(this.0.contents().map(|v| {
-                v.iter()
-                    .map(|i| ItemStack(i.to_owned()))
+            Ok(this.0.menu().ok().map(|menu| {
+                menu.contents()
+                    .into_iter()
+                    .map(ItemStack)
                     .collect::<Vec<_>>()
             }))
         });
@@ -54,9 +55,10 @@ impl UserData for ContainerRef {
         });
 
         f.add_field_method_get("contents", |_, this| {
-            Ok(this.0.contents().map(|v| {
-                v.iter()
-                    .map(|i| ItemStack(i.to_owned()))
+            Ok(this.0.menu().ok().map(|menu| {
+                menu.contents()
+                    .into_iter()
+                    .map(ItemStack)
                     .collect::<Vec<_>>()
             }))
         });
@@ -64,7 +66,7 @@ impl UserData for ContainerRef {
 
     fn add_methods<M: UserDataMethods<Self>>(m: &mut M) {
         m.add_method("close", |_, this, (): ()| {
-            this.0.close();
+            this.0.send_close();
             Ok(())
         });
 

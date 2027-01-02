@@ -139,7 +139,7 @@ pub fn get_direction(_lua: &Lua, client: &Client) -> Result<Direction> {
 }
 
 pub fn set_direction(_lua: &Lua, client: &mut Client, direction: Direction) -> Result<()> {
-    from_azalea(client.set_direction(direction.y, direction.x))?;
+    client.set_direction(direction.y, direction.x);
     Ok(())
 }
 
@@ -210,7 +210,7 @@ pub fn get_jumping(_lua: &Lua, client: &Client) -> Result<bool> {
 }
 
 pub fn set_jumping(_lua: &Lua, client: &mut Client, jumping: bool) -> Result<()> {
-    from_azalea(client.set_jumping(jumping))?;
+    client.set_jumping(jumping);
     Ok(())
 }
 
@@ -228,7 +228,7 @@ pub fn get_sneaking(_lua: &Lua, client: &Client) -> Result<bool> {
 }
 
 pub fn set_sneaking(_lua: &Lua, client: &mut Client, sneaking: bool) -> Result<()> {
-    from_azalea(client.set_crouching(sneaking))?;
+    client.set_crouching(sneaking);
     Ok(())
 }
 

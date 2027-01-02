@@ -1,5 +1,6 @@
 use azalea::{
-    BlockPos,
+    BlockPos, Client as AzaleaClient,
+    container::{OpenContainerError, handle::ContainerHandle},
     entity::inventory::Inventory,
     inventory::{Menu, Player, SlotList},
     protocol::packets::game::ServerboundSetCarriedItem,
@@ -10,7 +11,7 @@ use super::{Client, Container, ContainerRef, ItemStack, Vec3, from_azalea};
 use crate::unpack;
 
 pub fn container(_lua: &Lua, client: &Client) -> Result<ContainerRef> {
-    Ok(ContainerRef(from_azalea(client.get_inventory())?))
+    Ok(ContainerRef(from_azalea(client.get_container())?))
 }
 
 pub fn held_item(_lua: &Lua, client: &Client) -> Result<ItemStack> {
@@ -99,19 +100,26 @@ pub async fn open_container_at(
     let client = unpack!(client);
 
     #[allow(clippy::cast_possible_truncation)]
-    Ok(client
+    match client
         .open_container_at(BlockPos::new(
             position.x as i32,
             position.y as i32,
             position.z as i32,
         ))
         .await
-        .map_err(Error::external)?
-        .map(Container))
+    {
+        Ok(container) => Ok(Some(Container(container))),
+        Err(OpenContainerError::Timeout | OpenContainerError::InventoryOpen) => Ok(None),
+        Err(error) => Err(Error::external(error)),
+    }
 }
 
 pub fn open_inventory(_lua: &Lua, client: &Client, (): ()) -> Result<Option<Container>> {
-    Ok(from_azalea(client.open_inventory())?.map(Container))
+    let inventory = from_azalea(client.component::<Inventory>())?;
+    Ok(
+        (inventory.id == 0)
+            .then(|| Container(ContainerHandle::new(0, AzaleaClient::clone(client)))),
+    )
 }
 
 pub fn set_held_slot(_lua: &Lua, client: &mut Client, slot: u8) -> Result<()> {
