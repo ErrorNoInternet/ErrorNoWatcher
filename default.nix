@@ -14,7 +14,13 @@ craneLib.buildPackage {
     pkg-config
   ];
 
-  buildInputs = with pkgs; [
-    luajit
+  buildInputs = [
+    (pkgs.luajit.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/vm_x64.dasc --replace-fail \
+          "// nresults returned in eax (RD)." \
+          $'mov RDd, RDd\t\t\t// nresults returned in eax (RD).'
+      '';
+    }))
   ];
 }
